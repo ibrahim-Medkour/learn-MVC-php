@@ -11,7 +11,7 @@ function getPDOConnection(): PDO
 
     // Informations de connexion
     $host = '127.0.0.1';
-    $database = 'gestion_film';
+    $database = 'gestion_films';
     $username = 'root';
     $password = "B009139.";
     $charset = 'utf8mb4';
