@@ -11,7 +11,7 @@ function getPDOConnection(): PDO
 
     // Informations de connexion
     $host = '127.0.0.1';
-    $database = 'getion_films';
+    $database = 'gestion_film';
     $username = 'root';
     $password = "B009139.";
     $charset = 'utf8mb4';
@@ -30,14 +30,14 @@ function getPDOConnection(): PDO
         return $connection;
 
     } catch (PDOException $e) {
-        echo $e->getMessage();
+        echo "Erreur PDO : " . $e->getMessage();
+
         throw new RuntimeException(
-            "Erreur de connexion à la base de données." ,0,
+            "Erreur de connexion à la base de données.",
+            0,
             $e
         );
     }
-
-    
 }
 
-getPDOConnection();
+getPDOConnection(); 
