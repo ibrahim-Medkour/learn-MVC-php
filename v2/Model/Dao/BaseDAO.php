@@ -5,10 +5,10 @@ require_once __DIR__ . '/../../config/database.php';
 
 class BaseDAO
 {
-    protected PDO $pdo;
+    protected PDO $connection;
 
-    public function __construct(?PDO $pdo = null)
+    public function __construct()
     {
-        $this->pdo = $pdo ?? getPDOConnection();
+        $this->connection = getPDOConnection();
     }
 }
