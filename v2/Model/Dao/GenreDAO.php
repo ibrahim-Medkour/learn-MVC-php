@@ -1,31 +1,30 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/BaseDAO.php';
 
 class GenreDAO extends BaseDAO
 {
-    public function addGenre(string $nom): int
+    public function getAll(): array
     {
-        $statement = $this->pdo->prepare('INSERT INTO genres (nom) VALUES (:nom)');
-        $statement->execute(['nom' => $nom]);
+        $sql = "SELECT * FROM genres";
 
-        return (int) $this->pdo->lastInsertId();
+        $stmt = $this->connection->query($sql);
+
+        return $stmt->fetchAll();
     }
 
-    /**
-     * @return array<int, array{id: int, nom: string}>
-     */
-    public function getAllGenres(): array
+    public function insert(string $nom, string $description): bool
     {
-        $statement = $this->pdo->query('SELECT id, nom FROM genres ORDER BY id ASC');
+        $sql = "INSERT INTO genres (nom, description)
+                VALUES (:nom, :description)";
 
-        return array_map(
-            static fn(array $genre): array => [
-                'id' => (int) $genre['id'],
-                'nom' => (string) $genre['nom'],
-            ],
-            $statement->fetchAll()
-        );
+        $stmt = $this->connection->prepare($sql);
+
+        return $stmt->execute([
+            'nom' => $nom,
+            'description' => $description
+        ]);
     }
 }
