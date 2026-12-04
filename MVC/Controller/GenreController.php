@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 
-ini_set('display_errors', '0');
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/../Service/GenreService.php';
@@ -65,6 +66,8 @@ try {
     error_log((string) $exception);
     sendJsonResponse(500, [
         'success' => false,
-        'message' => 'Une erreur est survenue. Veuillez réessayer plus tard.',
+        'message' => $exception->getMessage(),
+        'file' => $exception->getFile(),
+        'line' => $exception->getLine(),
     ]);
 }

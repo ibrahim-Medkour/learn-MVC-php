@@ -5,9 +5,16 @@
         "**/.hg": true,
         "**/.jj": true,
         "**/.DS_Store": true,
-        "**/Thumbs.db": true
+        "**/Thumbs.db": true,
+        ".vscode": true,
+        "MVC": true,
+        "v2/.vscode": true
     },
-    "hide-files.files": [],
+    "hide-files.files": [
+        ".vscode",
+        "MVC",
+        "v2/.vscode"
+    ],
     "sqltools.connections": [
         {
             "mysqlOptions": {
@@ -19,7 +26,7 @@
             "server": "127.0.0.1",
             "port": 3306,
             "driver": "MySQL",
-            "name": "My_data",
+            "name": "My_data_pc",
             "database": "gestion_films",
             "username": "root"
         }

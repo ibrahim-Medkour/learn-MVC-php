@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/BaseService.php';
-require_once __DIR__ . '/../Model/classes/Genre.php';
+require_once __DIR__ . '/../Model/Genre.php';
 
 class GenreService extends BaseService
 {
