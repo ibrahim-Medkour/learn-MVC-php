@@ -19,3 +19,6 @@ VALUES ('Action'),
     ('Documentaire'),
     ('Aventure'),
     ('Thriller');
+
+ALTER TABLE genres
+ADD description VARCHAR(255) NOT NULL DEFAULT '';
